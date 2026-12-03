@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: versal-manager
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: versal-sqlite-data
+      mountPath: /data
+      sizeGB: 5

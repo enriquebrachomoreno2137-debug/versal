@@ -30,7 +30,16 @@ app.use(cors());
 app.use(express.json());
 
 const distPath = join(__dirname, 'dist');
-app.use(express.static(distPath));
+app.use(express.static(distPath, { maxAge: '1d', index: false }));
+
+app.get('/api/health', async (_req, res) => {
+  try {
+    await ensureSchema();
+    res.json({ status: 'ok', service: 'VERSAL | MANAGER', timestamp: new Date().toISOString() });
+  } catch (err) {
+    res.status(500).json({ status: 'error', message: err.message });
+  }
+});
 
 // Ensure DB schema before handling API calls
 app.use('/api', async (_req, res, next) => {

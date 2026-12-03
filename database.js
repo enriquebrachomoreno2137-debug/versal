@@ -6,7 +6,10 @@ import { dirname, join } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const DB_PATH = join(__dirname, 'data.db');
+import fs from 'fs';
+
+const DB_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : __dirname);
+const DB_PATH = process.env.DATABASE_PATH || join(DB_DIR, 'data.db');
 
 let db;
 let schemaReady = false;
@@ -49,6 +52,14 @@ export function getDb() {
 export async function ensureSchema() {
   if (schemaReady) return;
   const d = getDb();
+
+  if (getDbUrl().startsWith('file:')) {
+    try {
+      await d.execute('PRAGMA journal_mode = WAL;');
+      await d.execute('PRAGMA synchronous = NORMAL;');
+      await d.execute('PRAGMA busy_timeout = 5000;');
+    } catch {}
+  }
 
   await d.execute(`
     CREATE TABLE IF NOT EXISTS organizations (
