@@ -1,0 +1,16 @@
+services:
+  versal-manager:
+    build: .
+    container_name: versal-manager
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATA_DIR=/data
+    volumes:
+      - versal_data:/data
+
+volumes:
+  versal_data:

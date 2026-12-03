@@ -9,6 +9,9 @@ const __dirname = dirname(__filename);
 import fs from 'fs';
 
 const DB_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : __dirname);
+try {
+  fs.mkdirSync(DB_DIR, { recursive: true });
+} catch {}
 const DB_PATH = process.env.DATABASE_PATH || join(DB_DIR, 'data.db');
 
 let db;

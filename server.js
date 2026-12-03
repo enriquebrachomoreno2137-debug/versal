@@ -860,13 +860,11 @@ app.get('/{*path}', (_req, res) => {
 
 export default app;
 
-const PORT = process.env.PORT || 3001;
-if (!process.env.VERCEL) {
-  ensureSchema()
-    .then(() => {
-      app.listen(PORT, () => {
-        console.log(`VERSAL | MANAGER server running on port ${PORT}`);
-      });
-    })
-    .catch((e) => console.error('Schema startup error:', e));
-}
+const PORT = Number(process.env.PORT || 3001);
+ensureSchema()
+  .then(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`VERSAL | MANAGER server running on 0.0.0.0:${PORT}`);
+    });
+  })
+  .catch((e) => console.error('Schema startup error:', e));

@@ -1,23 +1,23 @@
 # VERSAL | MANAGER
 
-Plataforma web multi-organización de administración empresarial, control de inventario multi-almacén, apartados y punto de venta en doble moneda (`$` USD / `Bs.` BCV), construida bajo el **Manual de Identidad Corporativa VERSAL (Edición 2.0)**.
+Plataforma web multi-organización de administración empresarial, control de inventario multi-almacén, apartados y punto de venta en doble moneda (`$` USD / `Bs.` BCV), desarrollada bajo el **Manual de Identidad Corporativa VERSAL (Edición 2.0)**.
 
-## Características Principales
+## Despliegue Recomendado en Producción: Railway.app
 
-- **Multi-Organización con Aislamiento Total**: Registro independiente para **Tiendas de Ropa / Boutiques**, **Comercios Generales** y **Centros de Acopio**.
-- **Visibilidad Operativa (Dashboard)**: Ventas del día (`$` / `Bs.`), balance real de caja, unidades por almacén, alertas de stock mínimo y facturación por categoría.
-- **Punto de Venta (POS) en Doble Moneda**: Filtro por categoría y talla, tasa BCV editable en tiempo real, descuentos, métodos de pago (`Efectivo $`, `Pago Móvil Bs.`, `Punto de Venta`, `Zelle / Transferencia`), cálculo de vuelto y ticket térmico imprimible con logotipo monocromático oficial.
-- **Apartados y Cuentas Pendientes**: Reserva inmediata de stock en base de datos, edición de artículos apartados y devolución automática al cancelar.
-- **Almacén, Tallas y Kárdex**: Gestión de múltiples almacenes/sedes, entradas con calculadora automática por bulto/paquete y trazabilidad de movimientos (`ENTRADA`, `SALIDA`, `DEVOLUCIÓN`).
-- **Directorio, Finanzas y Equipo**: Cartera de clientes y proveedores, libro diario de ingresos/gastos operativos, cierres parciales y definitivos de turno, y gestión de usuarios con roles (`Administrador` / `Cajero`).
+Elegimos **Railway.app** (con contenedor Docker dedicado y disco SSD persistente) en lugar de plataformas *serverless* como Vercel para garantizar:
+- **Respuesta instantánea 24/7** sin arranques en frío al cobrar en caja.
+- **Almacenamiento SSD persistente (`/data`)** con SQLite en modo `WAL` de alta concurrencia (o conexión directa a Turso LibSQL).
+- **Monitoreo automático de salud** mediante `/api/health`.
 
-## Despliegue en Vercel
+### Pasos para publicar en Railway (2 minutos)
 
-1. Importa este repositorio (`enriquebrachomoreno2137-debug/versal`) en **Vercel**.
-2. *(Opcional para persistencia global en la nube)*: Configura las variables de entorno `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` de tu base de datos Turso LibSQL.
-3. Despliega: `vercel.json` y `api/index.js` están listos para producción.
+1. Entra a [railway.app](https://railway.app) con tu cuenta de GitHub.
+2. Haz clic en **New Project → Deploy from GitHub repo** y selecciona **`enriquebrachomoreno2137-debug/versal`**.
+3. Railway detectará automáticamente `railway.json` y `Dockerfile`.
+4. Haz clic derecho sobre el servicio creado → **Add Volume** y pon como ruta de montaje **`/data`** (así toda la base de datos queda guardada de forma permanente aunque actualices el código).
+5. En **Settings → Networking**, pulsa **Generate Domain** (o conecta tu dominio propio `manager.versal.com`).
 
-## Acceso de Demostración Inicial
+## Acceso Inicial de Prueba
 
 - **Usuario**: `admin`
 - **Contraseña**: `admin123`
