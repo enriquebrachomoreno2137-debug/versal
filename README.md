@@ -2,22 +2,20 @@
 
 Plataforma web multi-organización de administración empresarial, control de inventario multi-almacén, apartados y punto de venta en doble moneda (`$` USD / `Bs.` BCV), desarrollada bajo el **Manual de Identidad Corporativa VERSAL (Edición 2.0)**.
 
-## Despliegue Recomendado en Producción: Railway.app
+## Despliegue en Render.com
 
-Elegimos **Railway.app** (con contenedor Docker dedicado y disco SSD persistente) en lugar de plataformas *serverless* como Vercel para garantizar:
-- **Respuesta instantánea 24/7** sin arranques en frío al cobrar en caja.
-- **Almacenamiento SSD persistente (`/data`)** con SQLite en modo `WAL` de alta concurrencia (o conexión directa a Turso LibSQL).
-- **Monitoreo automático de salud** mediante `/api/health`.
+El proyecto incluye `render.yaml` listo para publicar directamente en **Render**:
 
-### Pasos para publicar en Railway (2 minutos)
+1. Entra a [dashboard.render.com](https://dashboard.render.com) con tu cuenta de GitHub.
+2. Haz clic en **New + → Web Service** (o **Blueprint**) y selecciona el repositorio **`enriquebrachomoreno2137-debug/versal`**.
+3. Render detectará automáticamente:
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `node server.js`
+   - **Health Check Path**: `/api/health`
+4. *(Recomendado para base de datos permanente en plan gratuito de Render)*: En **Environment Variables**, agrega `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` de una base nueva de Turso para `versal` (o agrega un **Persistent Disk** en `/data` si usas el plan Starter de Render).
+5. Render te entregará automáticamente tu enlace público `https://versal-manager.onrender.com`.
 
-1. Entra a [railway.app](https://railway.app) con tu cuenta de GitHub.
-2. Haz clic en **New Project → Deploy from GitHub repo** y selecciona **`enriquebrachomoreno2137-debug/versal`**.
-3. Railway detectará automáticamente `railway.json` y `Dockerfile`.
-4. Haz clic derecho sobre el servicio creado → **Add Volume** y pon como ruta de montaje **`/data`** (así toda la base de datos queda guardada de forma permanente aunque actualices el código).
-5. En **Settings → Networking**, pulsa **Generate Domain** (o conecta tu dominio propio `manager.versal.com`).
-
-## Acceso Inicial de Prueba
+## Acceso Inicial de Demostración
 
 - **Usuario**: `admin`
 - **Contraseña**: `admin123`
